@@ -1,0 +1,402 @@
+/* --- 1. GLOBAL & RESET --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #050505;
+    color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Grid Bergerak ala Lintasan Balap */
+.race-bg {
+    background-image: 
+        linear-gradient(rgba(255, 24, 1, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 24, 1, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveGrid 4s linear infinite;
+}
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 0 50px; }
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* --- 2. GAME UI ELEMENTS (KUIS) --- */
+#game-container {
+    text-align: center;
+    padding: 30px;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid #222;
+    border-top: 4px solid #ff1801;
+}
+
+#lap-counter {
+    font-family: 'Archivo Black', sans-serif;
+    color: #ff1801;
+    font-style: italic;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+}
+
+/* Progress Bar Racing Style */
+.progress-track {
+    width: 100%;
+    height: 10px;
+    background: #1a1a1a;
+    margin-bottom: 30px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+#progress-bar {
+    height: 100%;
+    background: #ff1801;
+    width: 0%;
+    transition: width 0.5s ease;
+    box-shadow: 0 0 10px #ff1801;
+}
+
+/* --- 3. ANIMASI --- */
+.animate-slide {
+    animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+.error-shake {
+    animation: errorShake 0.3s ease-in-out;
+    background: #ff1801 !important;
+}
+
+/* --- 4. BUTTONS --- */
+.btn-option {
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0;
+    background: #111;
+    border: 1px solid #333;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.btn-option:hover {
+    border-color: #ff1801;
+    background: #1a1a1a;
+    transform: scale(1.01);
+}
+
+.btn-race {
+    display: inline-block;
+    padding: 15px 35px;
+    background: #ff1801;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: 0.3s;
+}
+
+/* --- 5. WISH PAGE (LILIN) --- */
+.wish-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #1a1a1a 0%, #000 100%);
+}
+
+.flame {
+    width: 24px;
+    height: 40px;
+    background: #ff5e00;
+    border-radius: 50% 50% 20% 20%;
+    margin: 0 auto 5px;
+    cursor: pointer;
+    animation: flicker 0.1s infinite alternate;
+}
+
+@keyframes flicker {
+    0% { transform: scale(1); opacity: 0.9; box-shadow: 0 0 20px #ff5e00; }
+    100% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 40px #ff1801; }
+}
+
+.smoke {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    width: 4px;
+    background: rgba(255,255,255,0.3);
+    filter: blur(8px);
+    animation: riseSmoke 2s ease-out forwards;
+}
+
+@keyframes riseSmoke {
+    0% { height: 0; opacity: 1; transform: translateY(0) scale(1); }
+    100% { height: 80px; opacity: 0; transform: translateY(-50px) scale(3); }
+}
+
+/* --- 6. HERO SECTION (HALAMAN DEPAN) --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap; /* Agar responsif di HP */
+}
+
+.col-left, .col-right {
+    flex: 1;
+    min-width: 300px;
+}
+
+/* Bingkai Foto Estetik */
+.photo-frame {
+    position: relative;
+    border: 1px solid #333;
+    padding: 15px;
+    background: #0a0a0a;
+    box-shadow: 20px 20px 0px #ff1801; /* Shadow kotak khas racing */
+    transition: 0.5s;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: auto;
+    filter: grayscale(100%) contrast(1.1); /* Gritty Look */
+    display: block;
+}
+
+.photo-frame:hover {
+    box-shadow: 10px 10px 0px white;
+    transform: translate(5px, 5px);
+}
+
+.pre-title {
+    color: #ff1801;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+}
+
+.description {
+    margin: 20px 0 30px;
+    line-height: 1.6;
+    color: #888;
+    max-width: 450px;
+}
+
+/* Animasi khusus teks level up */
+#typing-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .row { text-align: center; justify-content: center; }
+    .photo-frame { margin-bottom: 40px; }
+    #typing-text { font-size: 2rem; }
+}
+
+#typing-text {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 3rem;
+    color: #ff1801;
+    display: inline-block;
+    border-right: 4px solid #ff1801; /* Kursor ketik */
+    white-space: nowrap;
+    overflow: hidden;
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+/* Animasi Kursor Berkedip */
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: #ff1801; }
+}
+
+/* Animasi Muncul dengan Efek Getar (Glitch) */
+.animate-glitch {
+    animation: fadeInUp 0.6s ease-out forwards, glitch-shake 0.4s infinite 0.6s;
+}
+
+@keyframes glitch-shake {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+
+/* Tambahkan efek merah-biru (RGB Split) tipis saat hover di foto */
+.photo-frame:hover img {
+    filter: grayscale(0%) contrast(1.2);
+    box-shadow: 3px 0px 0px rgba(255,0,0,0.7), -3px 0px 0px rgba(0,255,255,0.7);
+}
+
+/* Efek Partikel Melayang */
+.particles {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+    overflow: hidden;
+}
+
+.particles::after {
+    content: "";
+    position: absolute;
+    top: -100%; left: -100%; width: 300%; height: 300%;
+    background-image: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    opacity: 0.1;
+    animation: floating 20s linear infinite;
+}
+
+@keyframes floating {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100px); }
+}
+
+/* Container Form Wish agar lebih elegan */
+.wish-form {
+    background: rgba(15, 15, 15, 0.9);
+    padding: 40px;
+    border: 1px solid #333;
+    border-top: 4px solid #ff1801;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Memperbaiki posisi asap agar tepat di atas lilin */
+#smoke-container {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* Batang Lilin */
+.candle {
+    width: 30px;
+    height: 100px;
+    background: linear-gradient(to right, #e0e0e0, #ffffff, #e0e0e0);
+    border-radius: 4px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: inset -5px 0 10px rgba(0,0,0,0.1);
+}
+
+/* Api Lilin */
+.flame {
+    width: 20px;
+    height: 35px;
+    background: #ff5e00;
+    border-radius: 50% 50% 20% 20%;
+    margin: 0 auto 5px;
+    cursor: pointer;
+    animation: flicker 0.1s infinite alternate;
+    filter: drop-shadow(0 0 15px #ff5e00);
+}
+
+@keyframes flicker {
+    0% { transform: scale(1); opacity: 0.9; }
+    100% { transform: scale(1.1); opacity: 1; }
+}
+video {
+    outline: none;
+    background: #000;
+    box-shadow: 0 0 20px rgba(255, 24, 1, 0.2);
+}
+
+/* Memastikan container video tetap proporsional */
+.photo-frame video {
+    filter: none !important; /* Agar video tidak kena filter grayscale seperti foto profil */
+}
+/* Styling Khusus Recap */
+.recap-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.podium-line {
+    width: 100px;
+    height: 6px;
+    background: #ff1801;
+    margin: 20px auto;
+    position: relative;
+}
+
+.message-box {
+    background: rgba(15, 15, 15, 0.8);
+    padding: 30px;
+    border-left: 4px solid #ff1801;
+    margin-bottom: 50px;
+    line-height: 1.8;
+    font-style: italic;
+    color: #ccc;
+}
+
+.recap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.frame-label {
+    background: #ff1801;
+    color: #fff;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: 0.7rem;
+    padding: 5px 10px;
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    transform: skewX(-15deg); /* Efek miring khas racing */
+}
+
+/* Memastikan foto di recap berwarna/tidak hitam putih (opsional) */
+.recap-grid .photo-frame img {
+    filter: contrast(1.1);
+    transition: 0.5s;
+}
+
+.recap-grid .photo-frame:hover img {
+    transform: scale(1.05);
+}

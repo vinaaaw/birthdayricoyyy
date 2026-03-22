@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Podium Finish | Race Recap</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body class="race-bg">
+
+    <div class="particles"></div>
+
+    <div class="container">
+        <header class="recap-header animate-slide">
+            <p class="pre-title">OFFICIAL RACE RESULTS</p>
+            <h1 class="animate-glitch">P1 - THE CHAMPION</h1>
+            <div class="podium-line"></div>
+        </header>
+
+        <section class="message-box animate-slide">
+            <p>Selamat telah menyelesaikan satu putaran hebat lainnya dalam hidupmu. 
+               Tahun ini mungkin penuh dengan tikungan tajam dan tantangan di lintasan, 
+               tapi kamu membuktikan bahwa kamu punya mental juara.</p>
+            <p><strong>Keep pushing the limits, keep chasing the podium.</strong></p>
+        </section>
+
+        <div class="recap-grid">
+            <div class="photo-frame animate-slide">
+                <img src="foto2.jpg" alt="Moment 1">
+                <div class="frame-label">LAP 1 - MEMORIES</div>
+            </div>
+            <div class="photo-frame animate-slide" style="animation-delay: 0.2s;">
+                <img src="foto3.jpg" alt="Moment 2">
+                <div class="frame-label">LAP 2 - GROWTH</div>
+            </div>
+            <div class="photo-frame animate-slide" style="animation-delay: 0.4s;">
+                <img src="foto4.jpg" alt="Moment 3">
+                <div class="frame-label">LAP 3 - VICTORY</div>
+            </div>
+        </div>
+
+        <footer class="animate-slide" style="margin-top: 60px; text-align: center;">
+            <p class="description">Are you ready for the next season?</p>
+            <a href="index.html" class="btn-race">RESTART THE RACE</a>
+            <p style="margin-top: 20px; font-size: 0.7rem; color: #444;">&copy; 2026 Grand Prix Strategy Team</p>
+        </footer>
+    </div>
+
+    <script>
+        // Efek Confetti saat halaman dibuka
+        window.onload = function() {
+            var duration = 3 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 3,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#ff1801', '#ffffff']
+                });
+                confetti({
+                    particleCount: 3,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#ff1801', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        };
+    </script>
+</body>
+</html>

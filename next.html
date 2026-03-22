@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qualifying Session | The Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+</head>
+<body class="game-page">
+
+    <div class="container">
+        <div id="game-container">
+            <div class="checkered-line top"></div>
+            
+            <div class="race-hud">
+                <span class="hud-label">STATUS:</span> <span class="hud-value blinking">QUALIFYING</span>
+                <span class="hud-sep">|</span>
+                <span class="hud-label">LAP:</span> <span id="lap-counter" class="hud-value">1/3</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progress-bar" class="progress-fill"></div>
+            </div>
+
+            <h2 id="question-text">Ready to Race?</h2>
+            
+            <div id="options-container">
+                </div>
+            
+            <p id="game-feedback"></p>
+            <div class="checkered-line bottom"></div>
+        </div>
+
+        <div id="recap-content" style="display: none;">
+            <header class="pit-stop-header">
+                <h2>P1 - CHAMPION!</h2>
+            </header>
+            <section class="message-box">
+                <p>Happy Birthday! Kamu berhasil ngelewatin semua tantangan.</p>
+                <p>Semoga di tahun ini track hidup kamu makin lancar, minim drama, dan selalu dapet podium teratas!</p>
+            </section>
+            <div class="mini-gallery">
+                <img src="foto2.jpg" class="photo-item">
+                <img src="foto3.jpg" class="photo-item">
+            </div>
+            <a href="index.html" class="back-link">← Reset Race</a>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

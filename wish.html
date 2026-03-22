@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make a Wish | Grand Prix</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="wish-page">
+
+    <div class="particles"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="Bruno Major.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container wish-container">
+        <div id="candle-area" class="candle-section">
+            <div id="smoke-container"></div> 
+            <div id="flame" class="flame" onclick="tiupLilin()"></div>
+            <div class="candle"></div>
+            <p id="candle-instruction">pencet ajaa anggep tiup lilin sayangg</p>
+        </div>
+
+        <div id="wish-form-container" class="wish-form" style="display: none;">
+            <h2 class="animate-glitch">MAKE A WISH</h2>
+            <p>maaf kepo sama wishnya hehehe</p>
+            
+            <form id="my-form" action="https://formspree.io/f/xykndlwr" method="POST">
+                <textarea name="wish" id="userWish" placeholder="isinya yang serius gabole aku cantik aku lucu yaa" required></textarea>
+                <button type="submit" id="submit-btn" class="btn-race">kirim biar kubaca</button>
+            </form>
+        </div>
+        
+       <div id="after-wish" style="display: none; text-align: center;">
+    <h2 class="animate-glitch">WISH SENT TO THE CLOUD.</h2>
+    <br>
+    <a href="video.html" class="btn-race">SEE YOUR TEAM MESSAGE</a>
+</div>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        
+        // Putar lagu saat klik pertama di mana saja
+        document.body.addEventListener('click', () => { 
+            bgMusic.play().catch(e => console.log("Audio play blocked")); 
+        }, { once: true });
+
+        function tiupLilin() {
+            const flame = document.getElementById('flame');
+            const candleArea = document.getElementById('candle-area');
+            const wishFormContainer = document.getElementById('wish-form-container');
+            const smokeContainer = document.getElementById('smoke-container');
+
+            // 1. Matikan api
+            flame.style.display = 'none';
+            
+            // 2. Efek asap
+            const smoke = document.createElement('div');
+            smoke.classList.add('smoke');
+            smokeContainer.appendChild(smoke);
+
+            // 3. Ubah instruksi
+            document.getElementById('candle-instruction').innerText = "WISH GRANTED!";
+            
+            // 4. Transisi ke Form
+            setTimeout(() => {
+                candleArea.style.opacity = "0";
+                candleArea.style.transition = "1s";
+                
+                setTimeout(() => {
+                    candleArea.style.display = 'none';
+                    wishFormContainer.style.display = 'block';
+                    document.getElementById('userWish').focus();
+                }, 1000);
+            }, 1000);
+        }
+
+        // Handle Formspree tanpa pindah halaman
+        const form = document.getElementById("my-form");
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById("submit-btn");
+            submitBtn.innerText = "SENDING...";
+            
+            const data = new FormData(form);
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                document.getElementById('wish-form-container').style.display = 'none';
+                document.getElementById('after-wish').style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
